@@ -1,0 +1,13 @@
+import _attrs from '../default_attrs.js'
+import m from 'mithril'
+
+/** Mithril component for the devicon "linuxmint-plain" icon. */
+const DevLinuxmintPlain = {
+  view: (vnode) => m(
+    'svg',
+    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}) },
+    m.trust(`<path fill="#69b53f" d="M64 0A64 64 0 0 0 0 64a64 64 0 0 0 64 64 64 64 0 0 0 64-64A64 64 0 0 0 64 0M29 31.5h10v45.15c.05 5.45 4.5 9.9 10 9.85h30.15c5.45-.05 9.9-4.5 9.85-10v-25c0-2.75-2.25-5-5-5s-5 2.25-5 5v25H69v-25c0-2.75-2.25-5-5-5s-5 2.25-5 5v25H49v-25c.05-8.25 6.75-14.95 15-15 3.7.05 7.25 1.45 10 3.95 2.75-2.55 6.3-3.95 10-3.95 8.25.05 14.95 6.75 15 15v25a20.06 20.06 0 0 1-20 20H49a20.06 20.06 0 0 1-20-20z"/>`)
+  )
+}
+
+export default DevLinuxmintPlain

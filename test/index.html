@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devicon-mithril — Ejemplo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      gap: 2rem;
+    }
+    h1 { margin: 0; }
+    h2 { margin: 0; color: #89b4fa; font-size: 1rem; font-weight: normal; }
+    .section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .icon-item span {
+      font-size: 0.75rem;
+      color: #6c7086;
+    }
+  </style>
+</head>
+<body>
+  <h1>devicon-mithril</h1>
+  <div id="app"></div>
+
+  <script type="module">
+    import m from 'mithril'
+    import {
+      DevJavascriptOriginal,
+      DevReactOriginal,
+      DevVuejsOriginal,
+      DevPythonOriginal,
+      DevRustOriginal,
+      DevGitOriginal,
+    } from '/index.js'
+
+    const icons = [
+      { component: DevJavascriptOriginal, label: 'javascript-original' },
+      { component: DevReactOriginal,      label: 'react-original'      },
+      { component: DevVuejsOriginal,      label: 'vuejs-original'      },
+      { component: DevPythonOriginal,     label: 'python-original'     },
+      { component: DevRustOriginal,       label: 'rust-original'       },
+      { component: DevGitOriginal,        label: 'git-original'        },
+    ]
+
+    const sizes = [32, 64, 96, 128]
+
+    const App = {
+      view: () => m('.section', [
+        m('h2', 'Íconos en diferentes tamaños'),
+        sizes.map(size =>
+          m('.section', [
+            m('h2', `size = ${size}`),
+            m('.row', icons.map(({ component, label }) =>
+              m('.icon-item', [
+                m(component, { size }),
+                m('span', label),
+              ])
+            ))
+          ])
+        )
+      ])
+    }
+
+    m.mount(document.getElementById('app'), App)
+  </script>
+</body>
+</html>

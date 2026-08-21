@@ -1,0 +1,13 @@
+import _attrs from '../default_attrs.js'
+import m from 'mithril'
+
+/** Mithril component for the devicon "entityframeworkcore-line" icon. */
+const DevEntityframeworkcoreLine = {
+  view: (vnode) => m(
+    'svg',
+    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}) },
+    m.trust(`<path fill="#512bd4" d="M73.022 80.632h-5.415V47.368H86.4v4.596H73.022V62.34h12.514v4.574H73.022v13.72zm-12.582 0H41.601V47.368h18.84v4.596H47.06v9.033h12.537v4.573H47.062v10.443H60.44v4.62zM0 0v128h128V0zm5.46 5.46H122.54V122.54H5.461z"/>`)
+  )
+}
+
+export default DevEntityframeworkcoreLine

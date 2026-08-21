@@ -1,0 +1,13 @@
+import _attrs from '../default_attrs.js'
+import m from 'mithril'
+
+/** Mithril component for the devicon "babylonjs-plain" icon. */
+const DevBabylonjsPlain = {
+  view: (vnode) => m(
+    'svg',
+    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}) },
+    m.trust(`<path fill="#bb464b" d="M63.996 43.968 46.654 53.986v20.036l17.342 10.01 17.35-10.01V53.986zm0-43.968L8.573 32.006v63.996L63.996 128l55.43-31.998V32.006l-17.35-10.018-16.685 9.635 17.342 10.018v44.726l-38.737 22.362-38.729-22.362V41.64L80.69 9.635z"/>`)
+  )
+}
+
+export default DevBabylonjsPlain

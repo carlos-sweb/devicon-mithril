@@ -1,0 +1,34 @@
+{
+  "name": "devicon-mithril",
+  "version": "1.0.0",
+  "description": "Devicon SVG icons as Mithril.js components",
+  "type": "module",
+  "main": "index.js",
+  "module": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "bun run build/build.js",
+    "prebuild": "rm -rf icons index.js index.d.ts && mkdir -p icons"
+  },
+  "keywords": [
+    "mithril",
+    "devicon",
+    "icons",
+    "svg",
+    "components",
+    "developer-icons"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/mithril": "^2.2.9",
+    "typescript": "^5"
+  },
+  "peerDependencies": {
+    "mithril": "^2"
+  },
+  "dependencies": {
+    "mithril": "^2.3.8"
+  }
+}

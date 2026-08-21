@@ -1,0 +1,13 @@
+import _attrs from '../default_attrs.js'
+import m from 'mithril'
+
+/** Mithril component for the devicon "packer-plain" icon. */
+const DevPackerPlain = {
+  view: (vnode) => m(
+    'svg',
+    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}) },
+    m.trust(`<path fill="#1d94dd" d="M41.8 0v18.045L72.46 35.75v54.12l14.434 8.267c8.933 5.158 16.236 2.067 16.236-6.862V51.592c0-8.934-7.304-20.459-16.236-25.617L41.8 0zM24.872 15.646v88.391L66.354 128V39.617L24.87 15.647z"/>`)
+  )
+}
+
+export default DevPackerPlain
