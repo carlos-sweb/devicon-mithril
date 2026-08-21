@@ -2,7 +2,7 @@ import { readdir, readFile } from 'fs/promises'
 import { join, basename } from 'path'
 import { existsSync, mkdirSync } from 'fs'
 
-const ICONS_DIR = join(process.env.HOME, 'devicon-source/icons')
+const ICONS_DIR = join(import.meta.dir, '../node_modules/devicon/icons')
 const OUT_DIR   = join(import.meta.dir, '../icons')
 
 // Ensure output directory exists

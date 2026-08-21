@@ -29,6 +29,7 @@
     "mithril": "^2"
   },
   "dependencies": {
+    "devicon": "^2.17.0",
     "mithril": "^2.3.8"
   }
 }

@@ -56,18 +56,15 @@ All 1877 icons from devicon are available (578 technologies × multiple variants
 
 To regenerate the components from the latest version of devicon:
 
-1. Clone devicon into `~/devicon-source`:
-   ```bash
-   git clone --depth=1 https://github.com/devicons/devicon.git ~/devicon-source
-   ```
+```bash
+bun run build
+```
 
-2. Run the build:
-   ```bash
-   bun run build
-   ```
+The build script reads SVGs directly from the `devicon` npm package
+(`node_modules/devicon/icons/`), so no manual cloning is needed.
 
 This will:
-1. Read all SVGs from `~/devicon-source/icons/`
+1. Read all SVGs from `node_modules/devicon/icons/`
 2. Generate one component file per icon under `icons/`
 3. Write the `index.js` entry point and `index.d.ts` TypeScript declarations
 

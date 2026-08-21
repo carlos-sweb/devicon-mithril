@@ -16,19 +16,28 @@
       gap: 2rem;
     }
     h1 { margin: 0; }
-    h2 { margin: 0; color: #89b4fa; font-size: 1rem; font-weight: normal; }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      width: 100%;
+      max-width: 900px;
+    }
     .section {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
+    }
+    h2 {
+      margin: 0;
+      color: #89b4fa;
+      font-size: 1rem;
+      font-weight: normal;
     }
     .row {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
       gap: 1.5rem;
-      justify-content: center;
     }
     .icon-item {
       display: flex;
@@ -37,7 +46,7 @@
       gap: 0.4rem;
     }
     .icon-item span {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       color: #6c7086;
     }
   </style>
@@ -45,47 +54,6 @@
 <body>
   <h1>devicon-mithril</h1>
   <div id="app"></div>
-
-  <script type="module">
-    import m from 'mithril'
-    import {
-      DevJavascriptOriginal,
-      DevReactOriginal,
-      DevVuejsOriginal,
-      DevPythonOriginal,
-      DevRustOriginal,
-      DevGitOriginal,
-    } from '/index.js'
-
-    const icons = [
-      { component: DevJavascriptOriginal, label: 'javascript-original' },
-      { component: DevReactOriginal,      label: 'react-original'      },
-      { component: DevVuejsOriginal,      label: 'vuejs-original'      },
-      { component: DevPythonOriginal,     label: 'python-original'     },
-      { component: DevRustOriginal,       label: 'rust-original'       },
-      { component: DevGitOriginal,        label: 'git-original'        },
-    ]
-
-    const sizes = [32, 64, 96, 128]
-
-    const App = {
-      view: () => m('.section', [
-        m('h2', 'Íconos en diferentes tamaños'),
-        sizes.map(size =>
-          m('.section', [
-            m('h2', `size = ${size}`),
-            m('.row', icons.map(({ component, label }) =>
-              m('.icon-item', [
-                m(component, { size }),
-                m('span', label),
-              ])
-            ))
-          ])
-        )
-      ])
-    }
-
-    m.mount(document.getElementById('app'), App)
-  </script>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
