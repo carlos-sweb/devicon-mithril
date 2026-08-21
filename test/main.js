@@ -1,5 +1,5 @@
 import m from 'mithril'
-import { DevMithrilOriginal } from '/index.js'
+import { DevMithrilOriginal } from './../index.js'
 
 const App = {
   view: () => m(DevMithrilOriginal, { size: 128 })
