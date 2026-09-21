@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "poetry-original" icon. */
-const DevPoetryOriginal = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<defs>
+const DevPoetryOriginal = lynxIcon(`<defs>
         <radialGradient id="a" cx="438.3" cy="639.01" fx="438.3" fy="639.01" r="569.94" gradientTransform="translate(4.213 5.333) scale(.21333)">
             <stop offset="0" style="stop-color:#6877ec;stop-opacity:1"/>
             <stop offset=".6" style="stop-color:#5362cf;stop-opacity:1"/>
@@ -44,8 +41,6 @@ const DevPoetryOriginal = {
     <path fill="url(#c)" style="mix-blend-mode:multiply" d="m16.215 100.941 3.68 3.68c25.933-.95 49.363-11.875 66.558-29.062l-2.621-2.618a95.294 95.294 0 0 1-67.617 28Zm0 0"/>
     <path fill="url(#d)" style="mix-blend-mode:multiply" d="M40.07 124.8a121.72 121.72 0 0 0 62.242-33.366L16.216 5.332v95.61Zm0 0"/>
     <path fill="url(#e)" style="mix-blend-mode:multiply" d="M102.313 91.434 16.215 5.332l78.27 93.254a122.174 122.174 0 0 0 7.828-7.152Zm0 0"/>
-    <path fill="url(#f)" style="mix-blend-mode:screen" d="m16.215 5.332 67.605 67.61a98.72 98.72 0 0 0 1.782-1.837Zm0 0"/>` }
-  )
-}
+    <path fill="url(#f)" style="mix-blend-mode:screen" d="m16.215 5.332 67.605 67.61a98.72 98.72 0 0 0 1.782-1.837Zm0 0"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevPoetryOriginal

@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "datagrip-original" icon. */
-const DevDatagripOriginal = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<defs>
+const DevDatagripOriginal = lynxIcon(`<defs>
     <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="92.39" y1="40.62" x2="95.19" y2="65.06" gradientTransform="rotate(.104) scale(1.21905)">
       <stop offset=".16" stop-color="#21d789"/>
       <stop offset=".54" stop-color="#419fbc"/>
@@ -40,8 +37,6 @@ const DevDatagripOriginal = {
   <path fill="url(#d)" d="M93.621 89.781 5.484 59.5l79.082 63.016Zm0 0"/>
   <path fill="url(#e)" d="M5.484 6.316V59.5l101.559 34.902 8.012-70.726Zm0 0"/>
   <path fill="#000" d="M27.43 27.281h73.14v73.145H27.43Zm0 0"/>
-  <path fill="#fff" d="M34.852 36.79h11.812c9.508 0 16.094 6.534 16.094 15.058v.082c0 8.535-6.586 15.14-16.094 15.14H34.852Zm6.656 6.01v18.286h5.156a8.632 8.632 0 0 0 9.121-9.043v-.113a8.698 8.698 0 0 0-9.12-9.13Zm22.43 9.216v-.086a15.549 15.549 0 0 1 15.847-15.664 16.613 16.613 0 0 1 11.899 4.156l-4.192 5.062a11.193 11.193 0 0 0-7.914-3.074c-4.875 0-8.703 4.293-8.703 9.438v.082c0 5.535 3.816 9.61 9.18 9.61a10.646 10.646 0 0 0 6.289-1.806v-4.34H79.64v-5.753h13.152v13.152a19.633 19.633 0 0 1-12.934 4.805c-9.433 0-15.921-6.645-15.921-15.582ZM34.156 86.699h27.43v4.57h-27.43Zm0 0"/>` }
-  )
-}
+  <path fill="#fff" d="M34.852 36.79h11.812c9.508 0 16.094 6.534 16.094 15.058v.082c0 8.535-6.586 15.14-16.094 15.14H34.852Zm6.656 6.01v18.286h5.156a8.632 8.632 0 0 0 9.121-9.043v-.113a8.698 8.698 0 0 0-9.12-9.13Zm22.43 9.216v-.086a15.549 15.549 0 0 1 15.847-15.664 16.613 16.613 0 0 1 11.899 4.156l-4.192 5.062a11.193 11.193 0 0 0-7.914-3.074c-4.875 0-8.703 4.293-8.703 9.438v.082c0 5.535 3.816 9.61 9.18 9.61a10.646 10.646 0 0 0 6.289-1.806v-4.34H79.64v-5.753h13.152v13.152a19.633 19.633 0 0 1-12.934 4.805c-9.433 0-15.921-6.645-15.921-15.582ZM34.156 86.699h27.43v4.57h-27.43Zm0 0"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevDatagripOriginal

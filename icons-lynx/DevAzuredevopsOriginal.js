@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "azuredevops-original" icon. */
-const DevAzuredevopsOriginal = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<defs>
+const DevAzuredevopsOriginal = lynxIcon(`<defs>
         <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="9" y1="16.97" x2="9" y2="1.03" gradientTransform="scale(7.11111)">
             <stop offset="0" stop-color="#0078d4"/>
             <stop offset=".16" stop-color="#1380da"/>
@@ -14,8 +11,6 @@ const DevAzuredevopsOriginal = {
             <stop offset="1" stop-color="#5ea0ef"/>
         </linearGradient>
     </defs>
-    <path fill="url(#a)" d="M120.89 28.445v69.262l-28.445 23.324-44.09-16.07v15.93L23.395 88.25l72.746 5.688V31.574ZM96.64 31.93 55.82 7.11v16.285L18.348 34.418 7.109 48.852v32.785l16.075 7.11V46.718Zm0 0"/>` }
-  )
-}
+    <path fill="url(#a)" d="M120.89 28.445v69.262l-28.445 23.324-44.09-16.07v15.93L23.395 88.25l72.746 5.688V31.574ZM96.64 31.93 55.82 7.11v16.285L18.348 34.418 7.109 48.852v32.785l16.075 7.11V46.718Zm0 0"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevAzuredevopsOriginal

@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "maven-original-wordmark" icon. */
-const DevMavenOriginalWordmark = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<defs>
+const DevMavenOriginalWordmark = lynxIcon(`<defs>
     <linearGradient id="i" gradientUnits="userSpaceOnUse" x1="-7708.797" y1="-803.36" x2="-7633.153" y2="-714.907" gradientTransform="matrix(-.00842 -.04202 .04225 -.00838 28.582 -245.087)">
       <stop offset="0" style="stop-color:#f69923;stop-opacity:1"/>
       <stop offset=".312" style="stop-color:#f79a23;stop-opacity:1"/>
@@ -220,8 +217,6 @@ const DevMavenOriginalWordmark = {
     <path style="fill:#bd1e2e;fill-opacity:1;fill-rule:nonzero;stroke:none" d="M71.621 94.996c-.05.004-.098 0-.152.004.05-.004.097-.008.152-.004zm0 0"/>
     <use xlink:href="#K" mask="url(#L)" width="100%" height="100%"/>
     <path style="fill:url(#M);fill-rule:nonzero;stroke:none" d="M71.621 94.996c-.05.004-.098 0-.152.004.05-.004.097-.008.152-.004zm0 0"/>
-  </g>` }
-  )
-}
+  </g>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevMavenOriginalWordmark

@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "rider-original" icon. */
-const DevRiderOriginal = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<linearGradient id="a" x1="94.33" x2="20.33" y1="59.37" y2="16.91" gradientUnits="userSpaceOnUse">
+const DevRiderOriginal = lynxIcon(`<linearGradient id="a" x1="94.33" x2="20.33" y1="59.37" y2="16.91" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#dd1265"/>
         <stop offset=".48" stop-color="#dd1265"/>
         <stop offset=".94" stop-color="#fdb60d"/>
@@ -23,8 +20,6 @@ const DevRiderOriginal = {
     <path fill="url(#b)" d="M89.783 32.305 79.506 7.18 56.771 29.562l9.301 81.213L88.1 122.368l34.414-20.102z"/>
     <path fill="url(#c)" d="M40.472 5.339 5.486 28.904l13.007 80.372 33.548 12.898 43.362-35.218z"/>
     <path d="M27.429 27.429h73.143v73.143H27.429z"/>
-    <path fill="#fff" d="M36.547 86.747h27.429v4.571H36.547zm.024-50.273h12.556a10.971 10.971 0 0 1 8.009 2.792 8.631 8.631 0 0 1 2.365 6.29v.073a8.533 8.533 0 0 1-5.9 8.533l6.729 9.826h-7.083l-5.888-8.802h-4.692v8.802h-6.095zm12.19 13.41c2.95 0 4.645-1.573 4.645-3.889v-.073c0-2.597-1.804-3.938-4.754-3.938h-5.985v7.899zm15.762-13.41h10.728c8.643 0 14.629 5.937 14.629 13.678v.085c0 7.741-5.973 13.751-14.629 13.751H64.523zm6.095 5.461v16.579h4.681a7.838 7.838 0 0 0 8.29-8.216v-.073a7.912 7.912 0 0 0-8.29-8.302z"/>` }
-  )
-}
+    <path fill="#fff" d="M36.547 86.747h27.429v4.571H36.547zm.024-50.273h12.556a10.971 10.971 0 0 1 8.009 2.792 8.631 8.631 0 0 1 2.365 6.29v.073a8.533 8.533 0 0 1-5.9 8.533l6.729 9.826h-7.083l-5.888-8.802h-4.692v8.802h-6.095zm12.19 13.41c2.95 0 4.645-1.573 4.645-3.889v-.073c0-2.597-1.804-3.938-4.754-3.938h-5.985v7.899zm15.762-13.41h10.728c8.643 0 14.629 5.937 14.629 13.678v.085c0 7.741-5.973 13.751-14.629 13.751H64.523zm6.095 5.461v16.579h4.681a7.838 7.838 0 0 0 8.29-8.216v-.073a7.912 7.912 0 0 0-8.29-8.302z"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevRiderOriginal

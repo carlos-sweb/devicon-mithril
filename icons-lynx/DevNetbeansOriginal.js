@@ -1,12 +1,7 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "netbeans-original" icon. */
-const DevNetbeansOriginal = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<path fill="#a6043f" fill-rule="evenodd" d="M64 128 6.222 96.444V32l22.222 12.444v39.112L64 103.11"/><path fill="#95d921" fill-rule="evenodd" d="m6.222 32 22.222 12.444L64 24l35.556 20.444L121.778 32 64 0Z"/><path fill="#dcdfe7" fill-rule="evenodd" d="m64 24 35.556 20.444-35.556 20-35.556-20Z"/><path fill="#fff" fill-rule="evenodd" d="m28.444 44.444 35.556 20v38.667L28.444 83.556Z"/><path fill="#c9dae9" fill-rule="evenodd" d="m64 64.444 35.556-20v39.112L64 103.11Z"/><path fill="#1d6ac6" fill-rule="evenodd" d="m64 128 57.778-31.556V32L99.556 44.444v39.112L64 103.11"/><path fill="#ea1f5e" fill-rule="evenodd" d="M64 128 6.222 96.444l22.222-12.888L64 103.11"/><path fill="#2e90e9" fill-rule="evenodd" d="m64 128 57.778-31.556-22.222-12.888L64 103.11"/>` }
-  )
-}
+const DevNetbeansOriginal = lynxIcon(`<path fill="#a6043f" fill-rule="evenodd" d="M64 128 6.222 96.444V32l22.222 12.444v39.112L64 103.11"/><path fill="#95d921" fill-rule="evenodd" d="m6.222 32 22.222 12.444L64 24l35.556 20.444L121.778 32 64 0Z"/><path fill="#dcdfe7" fill-rule="evenodd" d="m64 24 35.556 20.444-35.556 20-35.556-20Z"/><path fill="#fff" fill-rule="evenodd" d="m28.444 44.444 35.556 20v38.667L28.444 83.556Z"/><path fill="#c9dae9" fill-rule="evenodd" d="m64 64.444 35.556-20v39.112L64 103.11Z"/><path fill="#1d6ac6" fill-rule="evenodd" d="m64 128 57.778-31.556V32L99.556 44.444v39.112L64 103.11"/><path fill="#ea1f5e" fill-rule="evenodd" d="M64 128 6.222 96.444l22.222-12.888L64 103.11"/><path fill="#2e90e9" fill-rule="evenodd" d="m64 128 57.778-31.556-22.222-12.888L64 103.11"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevNetbeansOriginal

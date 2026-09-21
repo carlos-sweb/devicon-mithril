@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "axios-plain-wordmark" icon. */
-const DevAxiosPlainWordmark = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<g transform="matrix(0.65827504,0,0,0.65827504,2,53.815056)">
+const DevAxiosPlainWordmark = lynxIcon(`<g transform="matrix(0.65827504,0,0,0.65827504,2,53.815056)">
     <path
        d="m 93.295,3.65206 -6.939,5.65289 h 4.5316 V 27.68 l 2.4074,-1.9389 z"
        fill="#5a29e4" />
@@ -24,8 +21,6 @@ const DevAxiosPlainWordmark = {
     <path
        d="m 50.8211,0.472954 7.392,9.503996 7.392,-9.503996 h 6.288 L 61.2851,14.057 71.5571,27.305 h -6.288 l -7.056,-9.12 -7.008,9.12 h -6.384 L 55.1411,14.057 44.4851,0.472954 Z"
        fill="#5a29e4" />
-  </g>` }
-  )
-}
+  </g>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevAxiosPlainWordmark

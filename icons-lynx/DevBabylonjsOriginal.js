@@ -1,12 +1,7 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "babylonjs-original" icon. */
-const DevBabylonjsOriginal = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<path fill="#e0684b" d="m119.427 32.001-17.35-10.015L85.39 31.62l17.346 10.016zM25.263 41.637 80.691 9.635 64 0 8.573 32.001zM46.654 74.018 64 84.033l17.35-10.015L64 64.002z" class="cls-3"/><path fill="#bb464b" d="M46.654 74.018 64 64.002l17.35 10.016V53.982L64 43.967 46.654 53.982z" class="cls-1"/><path fill="#e0ded8" d="M81.35 74.018 64 84.033v24.696l38.737-22.366V41.637L81.35 53.982z" class="cls-4"/><path fill="#d5d2ca" d="M46.654 74.018 64 84.033v24.696L25.263 86.363V41.637l21.391 12.345z" class="cls-5"/><path fill="#fff" d="M81.35 53.982 64 43.967 46.654 53.982l-21.39-12.345L80.69 9.635l21.385 12.35-16.685 9.636 17.346 10.016z" class="cls-2"/><path fill="#bb464b" d="M25.263 86.363V41.637L8.573 32V96L64 128l55.427-32.001V32l-16.69 9.636v44.726L64 108.73z"/>` }
-  )
-}
+const DevBabylonjsOriginal = lynxIcon(`<path fill="#e0684b" d="m119.427 32.001-17.35-10.015L85.39 31.62l17.346 10.016zM25.263 41.637 80.691 9.635 64 0 8.573 32.001zM46.654 74.018 64 84.033l17.35-10.015L64 64.002z" class="cls-3"/><path fill="#bb464b" d="M46.654 74.018 64 64.002l17.35 10.016V53.982L64 43.967 46.654 53.982z" class="cls-1"/><path fill="#e0ded8" d="M81.35 74.018 64 84.033v24.696l38.737-22.366V41.637L81.35 53.982z" class="cls-4"/><path fill="#d5d2ca" d="M46.654 74.018 64 84.033v24.696L25.263 86.363V41.637l21.391 12.345z" class="cls-5"/><path fill="#fff" d="M81.35 53.982 64 43.967 46.654 53.982l-21.39-12.345L80.69 9.635l21.385 12.35-16.685 9.636 17.346 10.016z" class="cls-2"/><path fill="#bb464b" d="M25.263 86.363V41.637L8.573 32V96L64 128l55.427-32.001V32l-16.69 9.636v44.726L64 108.73z"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevBabylonjsOriginal

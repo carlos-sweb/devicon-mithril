@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "maven-original" icon. */
-const DevMavenOriginal = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<defs>
+const DevMavenOriginal = lynxIcon(`<defs>
     <linearGradient id="i" gradientUnits="userSpaceOnUse" x1="-7274.8" y1="2082.507" x2="-7243.872" y2="2046.343" gradientTransform="matrix(-.092 -.464 -.464 .092 318.72 -3557.936)">
       <stop offset="0" style="stop-color:#f69923;stop-opacity:1"/>
       <stop offset=".312" style="stop-color:#f79a23;stop-opacity:1"/>
@@ -217,8 +214,6 @@ const DevMavenOriginal = {
   <path style="stroke:none;fill-rule:nonzero;fill:url(#J)" d="M91.602 25.809a161.424 161.424 0 0 0-3.946 4.656c-.082.086-.156.18-.219.277a178.511 178.511 0 0 0-3.957 5.055c-1.199 1.598-2.48 3.297-3.816 5.16-1.168 1.598-2.348 3.316-3.602 5.121l11.16.402a13.554 13.554 0 0 0 6.712-3.847 45.42 45.42 0 0 0 1.351-1.508A66.175 66.175 0 0 0 99.313 36a56.266 56.266 0 0 0 3.199-5.004 29.64 29.64 0 0 0 1.402-2.766c.309-.73.566-1.421.8-2.097-4.374.113-8.75.004-13.112-.324Zm0 0"/>
   <path style="stroke:none;fill-rule:nonzero;fill:#be202e;fill-opacity:1" d="M78.953 62.621h-.687a6.56 6.56 0 0 1 .687 0Zm0 0"/>
   <use xlink:href="#K" mask="url(#L)"/>
-  <path style="stroke:none;fill-rule:nonzero;fill:url(#M)" d="M78.953 62.621h-.687a6.56 6.56 0 0 1 .687 0Zm0 0"/>` }
-  )
-}
+  <path style="stroke:none;fill-rule:nonzero;fill:url(#M)" d="M78.953 62.621h-.687a6.56 6.56 0 0 1 .687 0Zm0 0"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevMavenOriginal

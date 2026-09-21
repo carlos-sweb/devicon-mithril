@@ -1,11 +1,8 @@
 import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "eclipse-original-wordmark" icon. */
-const DevEclipseOriginalWordmark = {
-  view: (vnode) => m(
-    'svg',
-    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<defs>
+const DevEclipseOriginalWordmark = lynxIcon(`<defs>
         <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="502.385" y1="-40.076" x2="502.385" y2="-113.711" gradientTransform="translate(-116.533 90.267) scale(.26667)">
             <stop offset=".303" stop-color="#473788"/>
             <stop offset=".872" stop-color="#2c2255"/>
@@ -25,8 +22,6 @@ const DevEclipseOriginalWordmark = {
     <path fill="url(#a)" d="M26.309 64.023a8.86 8.86 0 0 0-.27-1.57H8.836a8.86 8.86 0 0 0-.27 1.57Zm0 0"/>
     <path fill="url(#b)" d="M26.309 65.484H8.566a8.86 8.86 0 0 0 .27 1.57h17.203a8.86 8.86 0 0 0 .27-1.57Zm0 0"/>
     <path fill="url(#c)" d="M17.438 73.656a8.9 8.9 0 0 0 8.07-5.14H9.368a8.897 8.897 0 0 0 8.07 5.14Zm0 0"/>
-    <path fill="#fff" d="M7.25 65.484h23.203c.012-.234.02-.464.02-.703 0-.254-.012-.508-.024-.758H4.402a12.178 12.178 0 0 0-.004 1.461Zm2.063-4.492H4.897c-.144.477-.238.961-.328 1.461H30.22a13.15 13.15 0 0 0-.352-1.46m-1.328 6.062H4.57c.09.5.188.984.332 1.46h25.051c.14-.48.258-.964.344-1.46Zm0 0"/>` }
-  )
-}
+    <path fill="#fff" d="M7.25 65.484h23.203c.012-.234.02-.464.02-.703 0-.254-.012-.508-.024-.758H4.402a12.178 12.178 0 0 0-.004 1.461Zm2.063-4.492H4.897c-.144.477-.238.961-.328 1.461H30.22a13.15 13.15 0 0 0-.352-1.46m-1.328 6.062H4.57c.09.5.188.984.332 1.46h25.051c.14-.48.258-.964.344-1.46Zm0 0"/>`, (size) => ({ ..._attrs(size) }), 128)
 
 export default DevEclipseOriginalWordmark

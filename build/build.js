@@ -83,10 +83,10 @@ for (const { file, path } of svgFiles) {
     ? `{ ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}) }`
     : `{ ..._attrs(vnode.attrs?.size), viewBox: '${viewBox}', ...(vnode.attrs || {}) }`
 
-  // mithril-lynx: merge SVG markup into `content` (no m.trust children)
-  const lynxAttrsExpr = viewBox === '0 0 128 128'
-    ? `{ ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: \`${svgSafe}\` }`
-    : `{ ..._attrs(vnode.attrs?.size), viewBox: '${viewBox}', ...(vnode.attrs || {}), content: \`${svgSafe}\` }`
+  // mithril-lynx: full <svg> in `content` + outer size via style object
+  const lynxDefaultsFn = viewBox === '0 0 128 128'
+    ? `(size) => ({ ..._attrs(size) })`
+    : `(size) => ({ ..._attrs(size), viewBox: '${viewBox}' })`
 
   const componentCode = `import _attrs from '../default_attrs.js'
 import m from 'mithril'
@@ -104,15 +104,10 @@ export default ${componentName}
 `
 
   const lynxComponentCode = `import _attrs from '../default_attrs.js'
-import m from 'mithril-runtime'
+import { lynxIcon } from '../lynx_svg.js'
 
 /** Mithril-lynx component for the devicon "${slug}" icon. */
-const ${componentName} = {
-  view: (vnode) => m(
-    'svg',
-    ${lynxAttrsExpr}
-  )
-}
+const ${componentName} = lynxIcon(\`${svgSafe}\`, ${lynxDefaultsFn}, 128)
 
 export default ${componentName}
 `
