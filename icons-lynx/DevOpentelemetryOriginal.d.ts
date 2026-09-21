@@ -1,0 +1,2 @@
+declare const DevOpentelemetryOriginal: { view: (vnode: import('mithril').Vnode<{ size?: number; [key: string]: any }>) => any }
+export default DevOpentelemetryOriginal

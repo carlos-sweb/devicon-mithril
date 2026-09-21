@@ -117,8 +117,14 @@ const ${componentName} = {
 export default ${componentName}
 `
 
+  const dtsCode = `declare const ${componentName}: { view: (vnode: import('mithril').Vnode<{ size?: number; [key: string]: any }>) => any }
+export default ${componentName}
+`
+
   await Bun.write(join(OUT_DIR, `${componentName}.js`), componentCode)
+  await Bun.write(join(OUT_DIR, `${componentName}.d.ts`), dtsCode)
   await Bun.write(join(OUT_LYNX_DIR, `${componentName}.js`), lynxComponentCode)
+  await Bun.write(join(OUT_LYNX_DIR, `${componentName}.d.ts`), dtsCode)
 
   exportLines.push(`export { default as ${componentName} } from './icons/${componentName}.js'`)
   generatedNames.push({ slug, componentName })
@@ -134,6 +140,6 @@ const dtsExports = generatedNames.map(({ componentName }) =>
 
 await Bun.write(join(import.meta.dir, '../index.d.ts'), `import type { Vnode } from 'mithril'\n\n${dtsExports}\n`)
 
-console.log(`✓ Generated ${generatedNames.length} icon components in icons/`)
-console.log(`✓ Generated ${generatedNames.length} icon components in icons-lynx/`)
+console.log(`✓ Generated ${generatedNames.length} icon components (+ .d.ts) in icons/`)
+console.log(`✓ Generated ${generatedNames.length} icon components (+ .d.ts) in icons-lynx/`)
 console.log(`✓ Written index.js and index.d.ts`)

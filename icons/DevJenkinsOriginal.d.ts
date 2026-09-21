@@ -1,0 +1,2 @@
+declare const DevJenkinsOriginal: { view: (vnode: import('mithril').Vnode<{ size?: number; [key: string]: any }>) => any }
+export default DevJenkinsOriginal

@@ -1,6 +1,6 @@
 {
   "name": "devicon-mithril",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Devicon SVG icons as Mithril.js components",
   "type": "module",
   "main": "index.js",
@@ -11,8 +11,22 @@
       "types": "./index.d.ts",
       "import": "./index.js"
     },
-    "./icons/*": "./icons/*.js",
-    "./icons-lynx/*": "./icons-lynx/*.js",
+    "./icons/*": {
+      "types": "./icons/*.d.ts",
+      "import": "./icons/*.js"
+    },
+    "./icons/*.js": {
+      "types": "./icons/*.d.ts",
+      "import": "./icons/*.js"
+    },
+    "./icons-lynx/*": {
+      "types": "./icons-lynx/*.d.ts",
+      "import": "./icons-lynx/*.js"
+    },
+    "./icons-lynx/*.js": {
+      "types": "./icons-lynx/*.d.ts",
+      "import": "./icons-lynx/*.js"
+    },
     "./default_attrs": {
       "types": "./default_attrs.d.ts",
       "import": "./default_attrs.js"
