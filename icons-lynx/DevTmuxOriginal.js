@@ -1,0 +1,12 @@
+import _attrs from '../default_attrs.js'
+import m from 'mithril-runtime'
+
+/** Mithril-lynx component for the devicon "tmux-original" icon. */
+const DevTmuxOriginal = {
+  view: (vnode) => m(
+    'svg',
+    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<g fill="none" fill-rule="evenodd"><path fill="#1bb91f" d="M0 92.8h128v23.197c0 6.629-5.378 12.003-11.999 12.003H12C5.372 128 0 122.635 0 115.997Zm0 0h128v24H0Z"/><path fill="#3c3c3c" d="M66.4 56V0h-4.8v116.8h4.8v-56H128V56ZM0 12.005C0 5.375 5.378 0 11.999 0H116C122.628 0 128 5.38 128 12.005V116.8H0Z"/></g>` }
+  )
+}
+
+export default DevTmuxOriginal

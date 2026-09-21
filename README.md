@@ -52,6 +52,23 @@ All 1877 icons from devicon are available (578 technologies × multiple variants
 | `plain-wordmark`    | Plain icon with technology name      |
 | `line-wordmark`     | Line icon with technology name       |
 
+## mithril-lynx (Lynx)
+
+[mithril-lynx](https://www.npmjs.com/package/mithril-lynx) does not support `m.trust`. On Lynx, SVG markup is passed through the native `<svg>` `content` attribute instead.
+
+Use the parallel `icons-lynx/` components, which import `mithril-runtime` and set `content`:
+
+```js
+import m from 'mithril-runtime'
+import DevJavascriptOriginal from 'devicon-mithril/icons-lynx/DevJavascriptOriginal.js'
+
+m(DevJavascriptOriginal, { size: 48 })
+```
+
+The web entry (`devicon-mithril` / `icons/*`) is unchanged and still uses `m.trust`.
+
+`mithril-runtime` is an optional peer dependency: install it when you use `icons-lynx/*`.
+
 ## Build
 
 To regenerate the components from the latest version of devicon:
@@ -65,8 +82,9 @@ The build script reads SVGs directly from the `devicon` npm package
 
 This will:
 1. Read all SVGs from `node_modules/devicon/icons/`
-2. Generate one component file per icon under `icons/`
-3. Write the `index.js` entry point and `index.d.ts` TypeScript declarations
+2. Generate one component file per icon under `icons/` (web, `m.trust`)
+3. Generate parallel components under `icons-lynx/` (mithril-lynx, `content` attr)
+4. Write the `index.js` entry point and `index.d.ts` TypeScript declarations
 
 ## Project structure
 
@@ -74,7 +92,11 @@ This will:
 devicon-mithril/
 ├── build/
 │   └── build.js          # Build script
-├── icons/                # Generated icon components (1877 files)
+├── icons/                # Generated web icon components (1877 files)
+│   ├── DevJavascriptOriginal.js
+│   ├── DevReactOriginal.js
+│   └── ...
+├── icons-lynx/           # Generated mithril-lynx icon components (content attr)
 │   ├── DevJavascriptOriginal.js
 │   ├── DevReactOriginal.js
 │   └── ...

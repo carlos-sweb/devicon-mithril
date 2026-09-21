@@ -1,17 +1,40 @@
 {
   "name": "devicon-mithril",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Devicon SVG icons as Mithril.js components",
   "type": "module",
   "main": "index.js",
   "module": "index.js",
   "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./icons/*": "./icons/*.js",
+    "./icons-lynx/*": "./icons-lynx/*.js",
+    "./default_attrs": {
+      "types": "./default_attrs.d.ts",
+      "import": "./default_attrs.js"
+    }
+  },
+  "files": [
+    "icons/",
+    "icons-lynx/",
+    "default_attrs.js",
+    "default_attrs.d.ts",
+    "index.js",
+    "index.d.ts",
+    "README.md"
+  ],
   "scripts": {
     "build": "bun run build/build.js",
-    "prebuild": "rm -rf icons index.js index.d.ts && mkdir -p icons"
+    "prebuild": "rm -rf icons icons-lynx index.js index.d.ts && mkdir -p icons icons-lynx"
   },
   "keywords": [
     "mithril",
+    "mithril-lynx",
+    "lynx",
     "devicon",
     "icons",
     "svg",
@@ -26,7 +49,13 @@
     "typescript": "^5"
   },
   "peerDependencies": {
-    "mithril": "^2"
+    "mithril": "^2",
+    "mithril-runtime": "^1.1.0"
+  },
+  "peerDependenciesMeta": {
+    "mithril-runtime": {
+      "optional": true
+    }
   },
   "dependencies": {
     "devicon": "^2.17.0",

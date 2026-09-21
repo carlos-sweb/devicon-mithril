@@ -1,0 +1,12 @@
+import _attrs from '../default_attrs.js'
+import m from 'mithril-runtime'
+
+/** Mithril-lynx component for the devicon "appwrite-original" icon. */
+const DevAppwriteOriginal = {
+  view: (vnode) => m(
+    'svg',
+    { ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: `<path fill="#fd366e" d="M56.305 7.568c-25.833 0-47.611 17.355-54.309 41.042A55.717 55.717 0 0 0 0 60.187v7.628a56.083 56.083 0 0 0 7.421 24.402c9.758 16.868 27.996 28.215 48.884 28.215H128V92.217H56.305a28.104 28.104 0 0 1-19.363-7.696c-5.453-5.143-8.855-12.432-8.855-20.52 0-2.668.37-5.248 1.063-7.696.78-2.76 1.97-5.348 3.503-7.695 5.033-7.722 13.746-12.827 23.652-12.827 9.907 0 18.617 5.105 23.65 12.827h30.655C103.913 24.923 82.14 7.568 56.305 7.568ZM83.46 56.305a28.22 28.22 0 0 1 1.062 7.696c0 8.088-3.401 15.377-8.855 20.52H128V56.305Z"/>` }
+  )
+}
+
+export default DevAppwriteOriginal

@@ -2,11 +2,13 @@ import { readdir, readFile } from 'fs/promises'
 import { join, basename } from 'path'
 import { existsSync, mkdirSync } from 'fs'
 
-const ICONS_DIR = join(import.meta.dir, '../node_modules/devicon/icons')
-const OUT_DIR   = join(import.meta.dir, '../icons')
+const ICONS_DIR   = join(import.meta.dir, '../node_modules/devicon/icons')
+const OUT_DIR     = join(import.meta.dir, '../icons')
+const OUT_LYNX_DIR = join(import.meta.dir, '../icons-lynx')
 
-// Ensure output directory exists
+// Ensure output directories exist
 if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true })
+if (!existsSync(OUT_LYNX_DIR)) mkdirSync(OUT_LYNX_DIR, { recursive: true })
 
 /**
  * Convert a devicon filename (e.g. "javascript-original-wordmark") to a
@@ -81,6 +83,11 @@ for (const { file, path } of svgFiles) {
     ? `{ ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}) }`
     : `{ ..._attrs(vnode.attrs?.size), viewBox: '${viewBox}', ...(vnode.attrs || {}) }`
 
+  // mithril-lynx: merge SVG markup into `content` (no m.trust children)
+  const lynxAttrsExpr = viewBox === '0 0 128 128'
+    ? `{ ..._attrs(vnode.attrs?.size), ...(vnode.attrs || {}), content: \`${svgSafe}\` }`
+    : `{ ..._attrs(vnode.attrs?.size), viewBox: '${viewBox}', ...(vnode.attrs || {}), content: \`${svgSafe}\` }`
+
   const componentCode = `import _attrs from '../default_attrs.js'
 import m from 'mithril'
 
@@ -96,7 +103,22 @@ const ${componentName} = {
 export default ${componentName}
 `
 
+  const lynxComponentCode = `import _attrs from '../default_attrs.js'
+import m from 'mithril-runtime'
+
+/** Mithril-lynx component for the devicon "${slug}" icon. */
+const ${componentName} = {
+  view: (vnode) => m(
+    'svg',
+    ${lynxAttrsExpr}
+  )
+}
+
+export default ${componentName}
+`
+
   await Bun.write(join(OUT_DIR, `${componentName}.js`), componentCode)
+  await Bun.write(join(OUT_LYNX_DIR, `${componentName}.js`), lynxComponentCode)
 
   exportLines.push(`export { default as ${componentName} } from './icons/${componentName}.js'`)
   generatedNames.push({ slug, componentName })
@@ -113,4 +135,5 @@ const dtsExports = generatedNames.map(({ componentName }) =>
 await Bun.write(join(import.meta.dir, '../index.d.ts'), `import type { Vnode } from 'mithril'\n\n${dtsExports}\n`)
 
 console.log(`✓ Generated ${generatedNames.length} icon components in icons/`)
+console.log(`✓ Generated ${generatedNames.length} icon components in icons-lynx/`)
 console.log(`✓ Written index.js and index.d.ts`)
